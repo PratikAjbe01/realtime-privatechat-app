@@ -1,5 +1,5 @@
 import { redis } from "@/lib/redis"
-import { Elysia, t } from "elysia"
+import { Elysia } from "elysia"
 import { nanoid } from "nanoid"
 import { authMiddleware } from "./auth"
 import { z } from "zod"
@@ -125,8 +125,8 @@ const messages = new Elysia({ prefix: "/messages" })
 
 const app = new Elysia({ prefix: "/api" }).use(rooms).use(messages)
 
+export type App = typeof app
+
 export const GET = app.fetch
 export const POST = app.fetch
 export const DELETE = app.fetch
-
-export type App = typeof app

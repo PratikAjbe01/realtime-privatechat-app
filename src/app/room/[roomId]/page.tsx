@@ -6,7 +6,8 @@ import { useRealtime } from "@/lib/realtime-client";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { format } from "date-fns";
 import { useParams, useRouter } from "next/navigation";
-import { use, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { Message } from "@/lib/realtime";
 
 function formatTimeRemaining(seconds: number) {
   const mins = Math.floor(seconds / 60);
@@ -45,8 +46,12 @@ const Page = () => {
   });
 
   useEffect(() => {
-    if (ttlData?.ttl !== undefined) setTimeRemaining(ttlData.ttl);
-  }, [ttlData]);
+    // This is a valid pattern: synchronizing with query data after it loads
+    // The guard prevents re-renders since we only set state when null
+    if (ttlData?.ttl !== undefined && timeRemaining === null) {
+      setTimeRemaining(ttlData.ttl);
+    }
+  }, [ttlData?.ttl, timeRemaining]);
 
   useEffect(() => {
     if (timeRemaining === null || timeRemaining < 0) return;
@@ -200,7 +205,7 @@ const Page = () => {
           </div>
         )}
 
-        {messages?.messages.map((msg) => {
+        {messages?.messages.map((msg: Message) => {
           const isMyMessage = msg.sender === username;
           return (
             <div
