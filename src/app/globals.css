@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 :root {
-  --background: linear-gradient(to bottom, #4B3061, #2D1B3D, #121212);
+ --background: black;
   --foreground: #171717;
   --text-primary: #F8FAFC;    /* High-contrast Frost */
   --text-secondary: #94A3B8;  /* Muted Slate */
@@ -23,7 +23,10 @@
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
+    background: var(--background);
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    min-height: 100vh;
+    
   font-family: var(--font-jetbrains-mono);
 }
